@@ -1,0 +1,318 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GLOBAIS E CORES
+   ========================================================================== */
+:root {
+    --azul-nestle: #005696;
+    --vermelho-nestle: #E3001B;
+    --branco: #FFFFFF;
+    --cinza-claro: #f4f4f4;
+    --texto: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Faz o deslize entre seções ser suave */
+}
+
+body {
+    background-color: var(--branco);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (NAVBAR AZUL)
+   ========================================================================== */
+header {
+    /* Substitua a cor sólida por esta linha abaixo */
+    background: linear-gradient(135deg, #003870 0%, #001d3d 100%);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10%;
+    border-bottom: 3px solid var(--vermelho-nestle);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* Aumentei um pouco a sombra para combinar com o degradê */
+}
+
+header .logo img {
+    height: 80px;
+    transition: 0.3s;
+    display: block;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--branco); /* Letras Brancas */
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse: Fica Vermelho */
+nav ul li a:hover {
+    color: var(--vermelho-nestle);
+}
+
+/* ==========================================================================
+   3. SEÇÃO HERO (VÍDEO E IMPACTO)
+   ========================================================================== */
+.hero {
+    position: relative;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--branco);
+    text-align: center;
+}
+
+#bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    filter: brightness(40%); /* Escurece o vídeo para o texto e botões brilharem */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   4. BOTÕES ROBUSTOS
+   ========================================================================== */
+.cta-buttons {
+    margin-top: 30px;
+}
+
+.btn-red, .btn-blue {
+    padding: 16px 35px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin: 10px;
+    transition: 0.4s;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+}
+
+.btn-red {
+    background-color: var(--vermelho-nestle);
+    color: var(--branco);
+}
+
+.btn-blue {
+    background-color: var(--azul-nestle);
+    color: var(--branco);
+    border: 1px solid var(--branco); /* Detalhe para o botão azul no vídeo */
+}
+
+.btn-red:hover, .btn-blue:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    filter: brightness(1.2);
+}
+
+/* ==========================================================================
+   5. SEÇÕES E GRIDS (PRODUTOS / COMERCIAL)
+   ========================================================================== */
+section {
+    padding: 80px 10%;
+}
+
+section h2 {
+    text-align: center;
+    color: var(--azul-nestle);
+    font-size: 2.5rem;
+    margin-bottom: 45px;
+    text-transform: uppercase;
+}
+
+.product-grid, .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-card, .member-card {
+    background: var(--cinza-claro);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-top: 6px solid var(--azul-nestle);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.product-card img, .member-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain; /* Melhor para logos de marcas */
+    margin-bottom: 15px;
+}
+
+/* Seção VDI (Área Comercial) */
+.vdi-section {
+    background-color: #e9ecef;
+}
+
+.vdi-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.vdi-card {
+    background: var(--branco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    text-align: center;
+    max-width: 450px;
+    border-bottom: 6px solid var(--azul-nestle);
+}
+
+.vdi-card h3 {
+    color: var(--azul-nestle);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* ==========================================================================
+   6. SAQ E FORMULÁRIOS
+   ========================================================================== */
+#saq {
+    background-color: var(--azul-nestle);
+    color: var(--branco);
+}
+
+#saq h2 { color: var(--branco); }
+
+#saq-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#saq-form select {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 25px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+#saq-form button {
+    background-color: var(--vermelho-nestle);
+    color: var(--branco);
+    padding: 18px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#saq-form button:hover {
+    filter: brightness(1.2);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   7. RODAPÉ E RESPONSIVIDADE
+   ========================================================================== */
+footer {
+    background-color: #222;
+    color: var(--branco);
+    padding: 30px 5%; /* Ajuste de padding para dar espaço nas laterais */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Garante que em celulares um fique embaixo do outro */
+}
+
+/* Garante que o centro fique realmente no meio */
+.footer-left, .footer-center, .footer-right {
+    flex: 1;
+}
+
+.footer-center {
+    text-align: center;
+}
+
+.footer-right {
+    text-align: right; /* Alinha o texto do endereço à direita */
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #bbb; /* Um cinza mais suave para o endereço */
+}
+/* Cor do link da Política de Privacidade */
+footer .footer-center a {
+    color: var(--vermelho-nestle); /* Muda a cor para o vermelho oficial */
+    text-decoration: none;         /* Remove o sublinhado, se desejar */
+    font-weight: bold;             /* Deixa em negrito para destacar mais */
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse no link */
+footer .footer-center a:hover {
+    color: var(--branco);          /* Muda para branco ao passar o mouse */
+    text-decoration: underline;    /* Adiciona sublinhado no hover */
+}
+/* Ajuste para telas menores (Celulares) */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .footer-right {
+        text-align: center;
+    }
+}
