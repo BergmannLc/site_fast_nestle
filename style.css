@@ -120,16 +120,20 @@ nav ul li a:hover {
 }
 
 .btn-red, .btn-blue {
-    padding: 16px 35px;
+    display: inline-block; /* Mantém o comportamento de botão */
+    width: 280px;          /* Define uma largura fixa igual para ambos */
+    max-width: 90%;        /* Garante que não quebre em celulares pequenos */
+    padding: 16px 0;       /* Padding vertical, zero nas laterais para centralizar o texto */
+    text-align: center;    /* Centraliza o texto dentro do botão */
     text-decoration: none;
     border-radius: 5px;
     font-weight: bold;
-    margin: 10px;
+    margin: 10px auto;     /* Adiciona margem automática para centralizar o bloco */
     transition: 0.4s;
-    display: inline-block;
     cursor: pointer;
     border: none;
     text-transform: uppercase;
+    font-size: 0.9rem;     /* Ajuste leve no tamanho da fonte */
 }
 
 .btn-red {
@@ -211,12 +215,18 @@ section h2 {
     text-align: center;
     max-width: 450px;
     border-bottom: 6px solid var(--azul-nestle);
+
+    /* Adicione estas linhas para alinhar os botões embaixo */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Empurra o conteúdo para as extremidades */
+    min-height: 350px; /* Define uma altura mínima para ambos os cards ficarem iguais */
 }
 
-.vdi-card h3 {
-    color: var(--azul-nestle);
+/* Ajuste opcional para o parágrafo não ficar colado no botão */
+.vdi-card p {
+    flex-grow: 1; /* Faz o texto ocupar o espaço disponível, mantendo o botão no rodapé */
     margin-bottom: 20px;
-    font-size: 1.5rem;
 }
 
 /* ==========================================================================
